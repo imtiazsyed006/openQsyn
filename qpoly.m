@@ -98,8 +98,14 @@ classdef qpoly < matlab.mixin.CustomDisplay
                 if isa(obj.a{k},'qexpression')
                     hk = qexp2func(obj.a{k});
                     sk = func2str(hk);
-                    idx = strfind(sk,')');  
-                    sk = sk(idx+1:end);
+                    % idx = strfind(sk,')');  
+                    % sk = sk(idx+1:end);
+
+                    idx = find(sk == ')', 1, 'first');   % <-- FIRST, not last
+                    if isempty(idx)
+                        error('qpoly2func: cannot parse function string: %s', sk);
+                    end
+sk = sk(idx+1:end);
                 elseif  isa(obj.a{k},'qpar')
                     sk = obj.a{k}.name;
                 else

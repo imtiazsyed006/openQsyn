@@ -536,8 +536,14 @@ classdef qplant < handle
             if isa(p,'qpoly')
                 fnum = qpoly2func(p);
                 snum = func2str(fnum);
-                inum = strfind(snum,')');
-                s = snum(inum+1:end);
+inum = find(snum == ')', 1, 'first');  % <-- FIRST, not last
+if isempty(inum)
+    error('poly2str: cannot parse function string: %s', snum);
+end
+s = snum(inum+1:end);
+                % snum = func2str(fnum);
+                % inum = strfind(snum,')');
+                % s = snum(inum+1:end);
             elseif isa(p,'qrff')
                 fnum = qrff2func(p);
                 snum = func2str(fnum);
